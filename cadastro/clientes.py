@@ -48,13 +48,17 @@ class Repositorio:
     def listar(self):
         """Retorna todos os clientes em ordem crescente de identificador."""
         with self._conectar() as conexao:
-            return [Cliente(*linha) for linha in conexao.execute('SELECT id, nome, email FROM clientes ORDER BY id')]
+            return [self._registro(linha) for linha in conexao.execute('SELECT id, nome, email FROM clientes ORDER BY id')]
+
+    @staticmethod
+    def _registro(linha):
+        return Cliente(*linha) if linha else None
 
     def buscar(self, identificador):
         """Retorna um cliente pelo ID ou None quando não encontrado."""
         with self._conectar() as conexao:
             linha = conexao.execute('SELECT id, nome, email FROM clientes WHERE id = ?', (identificador,)).fetchone()
-            return Cliente(*linha) if linha else None
+            return self._registro(linha)
 
     def atualizar(self, identificador, nome, email):
         """Atualiza nome e e-mail; retorna None se o ID não existir."""
