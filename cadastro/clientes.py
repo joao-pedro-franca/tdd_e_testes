@@ -34,3 +34,20 @@ class Repositorio:
         """Retorna todos os clientes em ordem crescente de identificador."""
         with self._conectar() as conexao:
             return [Cliente(*linha) for linha in conexao.execute('SELECT id, nome, email FROM clientes ORDER BY id')]
+
+    def buscar(self, identificador):
+        """Retorna um cliente pelo ID ou None quando não encontrado."""
+        with self._conectar() as conexao:
+            linha = conexao.execute('SELECT id, nome, email FROM clientes WHERE id = ?', (identificador,)).fetchone()
+            return Cliente(*linha) if linha else None
+
+    def atualizar(self, identificador, nome, email):
+        """Atualiza nome e e-mail; retorna None se o ID não existir."""
+        with self._conectar() as conexao, conexao:
+            cursor = conexao.execute('UPDATE clientes SET nome = ?, email = ? WHERE id = ?', (nome, email, identificador))
+            return Cliente(identificador, nome, email) if cursor.rowcount else None
+
+    def excluir(self, identificador):
+        """Remove um cliente e indica se um registro foi excluído."""
+        with self._conectar() as conexao, conexao:
+            return conexao.execute('DELETE FROM clientes WHERE id = ?', (identificador,)).rowcount > 0
