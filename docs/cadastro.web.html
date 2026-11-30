@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module cadastro.web</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="cadastro.html" class="white">cadastro</a>.web</strong></td>
+<td class="extra"><a href="index.html">index</a><br><a href="../cadastro/web.py">cadastro/web.py</a></td></tr></table>
+    <p><span class="code">Interface&nbsp;web&nbsp;WSGI:&nbsp;roteamento,&nbsp;formulários&nbsp;e&nbsp;respostas&nbsp;HTML.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="cadastro.web.html#Aplicacao">Aplicacao</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Aplicacao">class <strong>Aplicacao</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Aplicacao">Aplicacao</a>(repo)<br>
+&nbsp;<br>
+Aplicação&nbsp;WSGI&nbsp;independente&nbsp;do&nbsp;servidor&nbsp;HTTP&nbsp;e&nbsp;do&nbsp;caminho&nbsp;do&nbsp;banco.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Aplicacao-__call__"><strong>__call__</strong></a>(self, environ, start_response)</dt><dd><span class="code">Processa&nbsp;uma&nbsp;requisição&nbsp;WSGI&nbsp;e&nbsp;devolve&nbsp;a&nbsp;resposta&nbsp;em&nbsp;UTF-8.</span></dd></dl>
+
+<dl><dt><a name="Aplicacao-__init__"><strong>__init__</strong></a>(self, repo)</dt><dd><span class="code">Recebe&nbsp;o&nbsp;repositório,&nbsp;permitindo&nbsp;isolamento&nbsp;em&nbsp;testes.</span></dd></dl>
+
+<dl><dt><a name="Aplicacao-inicial"><strong>inicial</strong></a>(self, nome='', email='', erro='')</dt><dd><span class="code">Compõe&nbsp;a&nbsp;página&nbsp;inicial&nbsp;com&nbsp;formulário&nbsp;e&nbsp;lista&nbsp;atualizada.</span></dd></dl>
+
+<dl><dt><a name="Aplicacao-rota"><strong>rota</strong></a>(self, metodo, caminho, environ)</dt><dd><span class="code">Resolve&nbsp;rotas&nbsp;e&nbsp;aplica&nbsp;regras&nbsp;de&nbsp;criação,&nbsp;atualização&nbsp;e&nbsp;remoção.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-criar_app"><strong>criar_app</strong></a>(caminho='clientes.sqlite3')</dt><dd><span class="code">Cria&nbsp;a&nbsp;aplicação&nbsp;com&nbsp;um&nbsp;banco&nbsp;SQLite&nbsp;no&nbsp;caminho&nbsp;informado.</span></dd></dl>
+ <dl><dt><a name="-dados_formulario"><strong>dados_formulario</strong></a>(environ)</dt><dd><span class="code">Lê&nbsp;dados&nbsp;de&nbsp;formulário,&nbsp;limitando&nbsp;o&nbsp;tamanho&nbsp;do&nbsp;corpo&nbsp;a&nbsp;16&nbsp;KiB.</span></dd></dl>
+ <dl><dt><a name="-formulario"><strong>formulario</strong></a>(acao, nome='', email='', erro='', editar=False)</dt><dd><span class="code">Renderiza&nbsp;campos&nbsp;de&nbsp;criação&nbsp;ou&nbsp;edição,&nbsp;preservando&nbsp;valores&nbsp;em&nbsp;caso&nbsp;de&nbsp;erro.</span></dd></dl>
+ <dl><dt><a name="-lista_clientes"><strong>lista_clientes</strong></a>(clientes)</dt><dd><span class="code">Exibe&nbsp;clientes&nbsp;e&nbsp;ações;&nbsp;escapa&nbsp;os&nbsp;dados&nbsp;fornecidos&nbsp;pelo&nbsp;usuário.</span></dd></dl>
+ <dl><dt><a name="-pagina"><strong>pagina</strong></a>(titulo, conteudo)</dt><dd><span class="code">Monta&nbsp;o&nbsp;documento&nbsp;HTML&nbsp;com&nbsp;estilo&nbsp;compartilhado.</span></dd></dl>
+ <dl><dt><a name="-redirecionar"><strong>redirecionar</strong></a>()</dt><dd><span class="code">Retorna&nbsp;a&nbsp;resposta&nbsp;Post/Redirect/Get&nbsp;para&nbsp;a&nbsp;página&nbsp;inicial.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ESTILO</strong> = '<span class="repr">\n</span>*{box-sizing:border-box}body{margin:0;backgroun...grid-template-columns:1fr}section{padding:16px}}<span class="repr">\n</span>'</td></tr></table>
+</body></html>

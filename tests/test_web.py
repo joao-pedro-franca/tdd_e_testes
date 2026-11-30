@@ -77,3 +77,21 @@ def test_escape_html(app):
     html = requisicao(app)['html']
     assert '<script>alert(1)</script>' not in html
     assert '&lt;script&gt;' in html
+
+
+def test_criar_app(tmp_path):
+    from cadastro.web import criar_app
+    app = criar_app(tmp_path / 'novo.sqlite3')
+    assert requisicao(app)['status'] == '200 OK'
+
+
+def test_metodo_invalido(app):
+    resposta = requisicao(app, '/clientes')
+    assert resposta['status'] == '405 Method Not Allowed'
+    assert resposta['cabecalhos']['Allow'] == 'POST'
+
+
+def test_limite_formulario(app):
+    resposta = requisicao(app, '/clientes', 'POST', {'nome': 'a' * 17000, 'email': 'ana@example.com'})
+    assert resposta['status'] == '400 Bad Request'
+    assert 'Formulário inválido' in resposta['html']
