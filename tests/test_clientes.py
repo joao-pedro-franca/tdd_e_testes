@@ -53,3 +53,37 @@ def test_excluir_cliente(repo):
 
 def test_atualizar_inexistente(repo):
     assert repo.atualizar(999, 'Ana', 'ana@example.com') is None
+
+
+@pytest.mark.parametrize('nome,email', [('', 'ana@example.com'), ('  ', 'ana@example.com'), ('Ana', 'sem-arroba'), ('Ana', 'a@b'), ('Ana', 'a b@example.com')])
+def test_rejeitar_dados_invalidos(repo, nome, email):
+    with pytest.raises(ValueError):
+        repo.criar(nome, email)
+    assert repo.listar() == []
+
+
+def test_normalizar_dados(repo):
+    cliente = repo.criar('  Ana  ', ' ANA@EXAMPLE.COM ')
+    assert (cliente.nome, cliente.email) == ('Ana', 'ana@example.com')
+
+
+def test_email_duplicado(repo):
+    repo.criar('Ana', 'ana@example.com')
+    with pytest.raises(ValueError, match='já cadastrado'):
+        repo.criar('Outra', 'ANA@example.com')
+    assert len(repo.listar()) == 1
+
+
+def test_edicao_preserva_dados_invalidos(repo):
+    cliente = repo.criar('Ana', 'ana@example.com')
+    with pytest.raises(ValueError):
+        repo.atualizar(cliente.id, '', 'ana@example.com')
+    assert repo.buscar(cliente.id) == cliente
+
+
+def test_edicao_email_duplicado(repo):
+    ana = repo.criar('Ana', 'ana@example.com')
+    bia = repo.criar('Bia', 'bia@example.com')
+    with pytest.raises(ValueError, match='já cadastrado'):
+        repo.atualizar(bia.id, 'Bia', ana.email)
+    assert repo.buscar(bia.id) == bia
