@@ -49,6 +49,11 @@ def lista_clientes(clientes):
     return f'<section><h2>Clientes cadastrados ({len(clientes)})</h2>{tabela}</section>'
 
 
+def redirecionar():
+    """Retorna a resposta Post/Redirect/Get para a página inicial."""
+    return '303 See Other', '', [('Location', '/')]
+
+
 def dados_formulario(environ):
     """Lê dados de formulário, limitando o tamanho do corpo a 16 KiB."""
     try:
@@ -91,7 +96,7 @@ class Aplicacao:
                 self.repo.criar(nome, email)
             except ValueError as erro:
                 return '400 Bad Request', self.inicial(nome, email, str(erro)), []
-            return '303 See Other', '', [('Location', '/')]
+            return redirecionar()
         match = re.fullmatch(r'/clientes/([0-9]{1,18})/(editar|excluir)', caminho)
         if match:
             identificador, acao = int(match[1]), match[2]
@@ -104,12 +109,12 @@ class Aplicacao:
                     try:
                         nome, email = dados_formulario(environ)
                         if self.repo.atualizar(identificador, nome, email):
-                            return '303 See Other', '', [('Location', '/')]
+                            return redirecionar()
                     except ValueError as erro:
                         return '400 Bad Request', pagina('Editar cliente', formulario(caminho, nome, email, str(erro), editar=True)), []
             elif acao == 'excluir' and metodo == 'POST':
                 if self.repo.excluir(identificador):
-                    return '303 See Other', '', [('Location', '/')]
+                    return redirecionar()
             else:
                 permitidos = 'GET, POST' if acao == 'editar' else 'POST'
                 return '405 Method Not Allowed', pagina('Método não permitido', '<p>Método não permitido.</p>'), [('Allow', permitidos)]
