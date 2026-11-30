@@ -2,6 +2,17 @@
 from contextlib import closing
 from dataclasses import dataclass
 import sqlite3
+import re
+
+
+def validar(nome, email):
+    """Normaliza nome e e-mail; rejeita campos vazios ou e-mail inválido."""
+    nome, email = nome.strip(), email.strip().lower()
+    if not nome or len(nome) > 120:
+        raise ValueError('Informe um nome de até 120 caracteres.')
+    if len(email) > 254 or not re.fullmatch(r'[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+', email):
+        raise ValueError('Informe um e-mail válido.')
+    return nome, email
 
 
 @dataclass(frozen=True)
@@ -26,9 +37,13 @@ class Repositorio:
 
     def criar(self, nome, email):
         """Insere um cliente e devolve o registro persistido."""
-        with self._conectar() as conexao, conexao:
-            cursor = conexao.execute('INSERT INTO clientes (nome, email) VALUES (?, ?)', (nome, email))
-            return Cliente(cursor.lastrowid, nome, email)
+        nome, email = validar(nome, email)
+        try:
+            with self._conectar() as conexao, conexao:
+                cursor = conexao.execute('INSERT INTO clientes (nome, email) VALUES (?, ?)', (nome, email))
+                return Cliente(cursor.lastrowid, nome, email)
+        except sqlite3.IntegrityError as erro:
+            raise ValueError('E-mail já cadastrado.') from erro
 
     def listar(self):
         """Retorna todos os clientes em ordem crescente de identificador."""
@@ -43,9 +58,13 @@ class Repositorio:
 
     def atualizar(self, identificador, nome, email):
         """Atualiza nome e e-mail; retorna None se o ID não existir."""
-        with self._conectar() as conexao, conexao:
-            cursor = conexao.execute('UPDATE clientes SET nome = ?, email = ? WHERE id = ?', (nome, email, identificador))
-            return Cliente(identificador, nome, email) if cursor.rowcount else None
+        nome, email = validar(nome, email)
+        try:
+            with self._conectar() as conexao, conexao:
+                cursor = conexao.execute('UPDATE clientes SET nome = ?, email = ? WHERE id = ?', (nome, email, identificador))
+                return Cliente(identificador, nome, email) if cursor.rowcount else None
+        except sqlite3.IntegrityError as erro:
+            raise ValueError('E-mail já cadastrado.') from erro
 
     def excluir(self, identificador):
         """Remove um cliente e indica se um registro foi excluído."""
