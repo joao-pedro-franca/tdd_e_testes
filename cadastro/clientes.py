@@ -18,16 +18,19 @@ class Repositorio:
     def __init__(self, caminho):
         """Inicializa o banco e cria a tabela caso ainda não exista."""
         self.caminho = caminho
-        with closing(sqlite3.connect(self.caminho)) as conexao, conexao:
+        with self._conectar() as conexao, conexao:
             conexao.execute('CREATE TABLE IF NOT EXISTS clientes (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, email TEXT NOT NULL UNIQUE)')
+
+    def _conectar(self):
+        return closing(sqlite3.connect(self.caminho))
 
     def criar(self, nome, email):
         """Insere um cliente e devolve o registro persistido."""
-        with closing(sqlite3.connect(self.caminho)) as conexao, conexao:
+        with self._conectar() as conexao, conexao:
             cursor = conexao.execute('INSERT INTO clientes (nome, email) VALUES (?, ?)', (nome, email))
             return Cliente(cursor.lastrowid, nome, email)
 
     def listar(self):
         """Retorna todos os clientes em ordem crescente de identificador."""
-        with closing(sqlite3.connect(self.caminho)) as conexao:
+        with self._conectar() as conexao:
             return [Cliente(*linha) for linha in conexao.execute('SELECT id, nome, email FROM clientes ORDER BY id')]
